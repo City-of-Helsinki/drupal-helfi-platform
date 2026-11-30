@@ -14,7 +14,7 @@ The `hdbt_subtheme` in every Drupal instance is built with the theme builder in 
 | `hdbt_subtheme/theme-builder.mjs`, `src/` | Instance | The instance developers |
 | `hdbt_subtheme/package-lock.json`, `dist/` | Instance | The `Update config` action or the instance developers |
 
-The subtheme `package.json` declares only `@hdbt/theme-builder`, `npm-run-all2` and the overrides. The builder is installed from `../../contrib/hdbt/theme-builder` with `install-links=true`, so npm copies it into `node_modules` and installs its dependencies there. `npm ci` copies the current builder files but does not compare the builder `package.json` with the lockfile, so the `preinstall` script checks that the lockfile matches the builder dependencies. The `Update config` action updates the lockfile after every hdbt release.
+The subtheme `package.json` declares only `@hdbt/theme-builder`, `npm-run-all2` and the overrides. The builder is installed from `../../contrib/hdbt/theme-builder` with `install-links=true`, so npm copies it into `node_modules` and installs its dependencies there. `npm ci` and `npm i` do not compare the builder `package.json` with the lockfile, so they install a builder with changed dependencies without the changes. The `Update config` action updates the lockfile with every hdbt release. After updating hdbt by hand, run `npm install ../../contrib/hdbt/theme-builder` and commit `package-lock.json`.
 
 ### The `Update config` action
 
@@ -50,7 +50,6 @@ npm run dev
 | Command | Does |
 |---------|------|
 | `npm ci` | Installs the dependencies exactly as locked |
-| `npm run update-theme-builder` | Updates `package-lock.json` after the builder dependencies changed in hdbt |
 | `npm run dev` | Builds a development build and rebuilds on changes |
 | `npm run build` | Formats, lints and builds a production build |
 | `npm run lint` | Lints the SCSS and JavaScript |
@@ -63,13 +62,12 @@ Run `npm run build` and commit `package-lock.json` and `dist/` before pushing.
 
 | Script | Command | Does |
 |--------|---------|------|
-| `preinstall` | `node ../../contrib/hdbt/theme-builder/tools/check-lock.mjs ../../contrib/hdbt/theme-builder` | Fails when `package-lock.json` does not match the builder dependencies |
-| `preinstall`, React apps | `node ../../contrib/hdbt/theme-builder/tools/check-lock.mjs ../../contrib/hdbt/theme-builder && npm --prefix ../../contrib/hdbt ci --ignore-scripts --no-audit --no-fund` | Also installs the hdbt dependencies exactly as locked in hdbt |
-| `update-theme-builder` | `rm -rf node_modules/@hdbt/theme-builder && npm install ../../contrib/hdbt/theme-builder --ignore-scripts` | Replaces the builder copy and updates its dependencies in `package-lock.json` |
+| `preinstall` | `rm -rf node_modules/@hdbt/theme-builder` | Removes the builder copy, so `npm i` copies the current builder |
+| `preinstall`, React apps | `rm -rf node_modules/@hdbt/theme-builder && npm --prefix ../../contrib/hdbt ci --ignore-scripts --no-audit --no-fund` | Also installs the hdbt dependencies exactly as locked in hdbt |
 
 * `npm i` and `npm ci` run `preinstall` before they install anything. Installs never resolve new builder dependencies, so every install gets the reviewed lockfile.
-* When the check fails, run `npm run update-theme-builder`, review the `package-lock.json` diff and commit it. The update does not run `preinstall`, since npm runs the install scripts only for an `npm install` without arguments.
-* `update-theme-builder` removes the copy first. npm keeps a copy with the same version even when its files changed.
+* `npm i` keeps a builder copy with the same version even when its files changed, so `preinstall` removes it. `npm ci` always copies the current builder.
+* `npm install ../../contrib/hdbt/theme-builder` updates the builder dependencies in `package-lock.json`. It keeps the other locked versions and adds only what the builder changed. It does not run `preinstall`, since npm runs the install scripts only for an `npm install` without arguments.
 * React apps import `react`, `hds-react` and `lodash-es` from the hdbt `node_modules`, so subthemes with a `tsconfig.json` install the hdbt dependencies. It has to happen in `preinstall`, since npm reads the `file:` dependencies into the hdbt `node_modules` before `postinstall` runs. `--ignore-scripts` keeps the install scripts of the hdbt dependencies from running on the host.
 * The `Update config` action installs with `--ignore-scripts` and installs the builder by path itself.
 
@@ -138,7 +136,7 @@ Change the major in the range, for example `"stylelint": "^16.0.0"` to `"styleli
 
 1. Push the hdbt branch.
 2. Run `composer require drupal/hdbt:dev-<branch>` in the instance.
-3. Run `npm run update-theme-builder` and `npm run build` in the subtheme.
+3. Run `npm install ../../contrib/hdbt/theme-builder` and `npm run build` in the subtheme.
 4. Revert `composer.json` and `composer.lock` after testing.
 
 ## Override a package
