@@ -372,8 +372,8 @@ if (getenv('ELASTICSEARCH_ETUSIVU_URL')) {
 $default_log_level = $env === 'local' ? 'debug' : 'info';
 $settings['helfi_api_base.log_level'] = getenv('LOG_LEVEL') ?: $default_log_level;
 
-// Turn sentry JS error tracking on if SENTRY_DSN_PUBLIC is defined.
-if (getenv('SENTRY_DSN_PUBLIC')) {
+// Turn sentry JS error tracking.
+if (getenv('SENTRY_DSN_PUBLIC') || getenv('SENTRY_DSN')) {
   $config['raven.settings']['javascript_error_handler'] = TRUE;
 }
 
