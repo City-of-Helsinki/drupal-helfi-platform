@@ -6,10 +6,13 @@
   "license": "MIT",
   "repository": "github:City-of-Helsinki/drupal-hel-platform",
   "@comment scripts": [
-    "Every build, lint and format script below runs inside a disposable Node container via the sandbox command."
+    "Every build, lint and format script below runs inside a disposable Node container via the sandbox command.",
+    "preinstall removes the theme builder copy, so npm i copies the current builder from hdbt.",
+    "If the theme bundles hdbt source, for example React components through @/react/common/*, or adds file: dependencies into ../../contrib/hdbt/node_modules, append ' && npm --prefix ../../contrib/hdbt ci --ignore-scripts --no-audit --no-fund' to preinstall.",
+    "After updating hdbt by hand, run npm install ../../contrib/hdbt/theme-builder and commit package-lock.json. The Update config action does this for hdbt releases."
   ],
   "scripts": {
-    "preinstall": "rm -rf node_modules/@hdbt/theme-builder && npm install ../../contrib/hdbt/theme-builder --loglevel=silent",
+    "preinstall": "rm -rf node_modules/@hdbt/theme-builder",
     "dev": "sandbox node theme-builder.mjs --watch --dev",
     "build": "sandbox sh -c 'npm run format:js --loglevel=silent && npm run lint --loglevel=silent && node theme-builder.mjs'",
     "lint:scss": "sandbox stylelint \"src/scss/**/*.scss\" --config node_modules/@hdbt/theme-builder/.stylelintrc.yaml --formatter string --fix",
