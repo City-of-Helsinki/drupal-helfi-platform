@@ -23,4 +23,4 @@ if (str_starts_with($url, 'sqlite://')) {
   }
 }
 
-require dirname(__DIR__) . '/public/core/tests/bootstrap.php';
+require_once dirname(__DIR__) . '/public/core/tests/bootstrap.php';
