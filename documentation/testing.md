@@ -4,9 +4,9 @@
 
 Tests can be run with `vendor/bin/phpunit -c /app/phpunit.xml.dist /path/to/test`.
 
-To run them in parallel, use [ParaTest](https://github.com/paratestphp/paratest): `vendor/bin/paratest -c /app/phpunit.xml.dist --processes=4 /path/to/tests`.
+To run them in parallel, use [ParaTest](https://github.com/paratestphp/paratest): `vendor/bin/paratest -c /app/phpunit.xml.dist /path/to/tests`.
 
-Unit, kernel and functional tests run against an SQLite database in `/dev/shm` (`SIMPLETEST_DB` in `compose.yaml`), and existing site tests against the site's MySQL database. To run tests against MySQL, override `SIMPLETEST_DB`, for example `docker compose exec -e SIMPLETEST_DB=mysql://drupal:drupal@db:3306/drupal app vendor/bin/phpunit ...`. Tests must not depend on MySQL-specific SQL: use the database API.
+Unit, kernel and functional tests run against an SQLite database in `/dev/shm` (`SIMPLETEST_DB` in `compose.yaml`), and existing site tests against the site's MySQL database. To run tests against MySQL, override `SIMPLETEST_DB`, for example `docker compose exec -e SIMPLETEST_DB=mysql://drupal:drupal@db:3306/drupal app vendor/bin/phpunit ...`.
 
 ## Running tests on GitHub Actions
 
