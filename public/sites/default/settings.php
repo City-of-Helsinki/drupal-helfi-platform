@@ -39,7 +39,8 @@ if (!function_exists('drupal_get_env')) {
   }
 }
 
-if ($simpletest_db = getenv('SIMPLETEST_DB')) {
+// Tests usually run against SQLite, which isn't the site's database.
+if (($simpletest_db = getenv('SIMPLETEST_DB')) && str_starts_with($simpletest_db, 'mysql://')) {
   $parts = parse_url($simpletest_db);
   putenv(sprintf('DRUPAL_DB_NAME=%s', substr($parts['path'], 1)));
   putenv(sprintf('DRUPAL_DB_USER=%s', $parts['user']));
