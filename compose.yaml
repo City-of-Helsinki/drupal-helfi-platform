@@ -36,6 +36,10 @@ services:
       DRUPAL_VARNISH_PORT: 6081
       REDIS_HOST: redis
       PROJECT_NAME: "${PROJECT_NAME}"
+      # Tests run against SQLite in /dev/shm, which is much faster than MySQL
+      # and lets ParaTest run them in parallel. Existing site tests still use
+      # the site's MySQL database.
+      SIMPLETEST_DB: "${SIMPLETEST_DB:-sqlite://localhost//dev/shm/simpletest.sqlite}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
       - "${DRUPAL_HOSTNAME}:host-gateway"
