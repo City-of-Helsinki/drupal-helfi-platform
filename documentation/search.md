@@ -10,5 +10,4 @@ Elastic security features are disabled on local by `xpack.security.enabled=false
 
 ## Usage
 
-- Add `ELASTIC_PROXY_URL=https://your-elastic-proxy-url` to `.env` file
 - Make sure `COMPOSE_PROFILES` variable in `.env` contains `search`. See [Compose profiles](/documentation/local.md#compose-profiles) for more documentation.
