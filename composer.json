@@ -56,6 +56,10 @@
                 "period": "3 days",
                 "ignore": {
                     "city-of-helsinki/*": "Released by the City of Helsinki.",
+                    "composer/installers": {
+                        "constraint": "2.4.0",
+                        "reason": "Fixes PKSA-34nn-8jjm-w4x3, which affects all earlier releases. Remove after 2026-12-17."
+                    },
                     "drupal/hdbt*": "Released by the City of Helsinki.",
                     "drupal/helfi_*": "Released by the City of Helsinki."
                 }
