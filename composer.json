@@ -50,6 +50,16 @@
         "audit": {
             "abandoned": "report",
             "ignore": ["CVE-2026-102601", "PKSA-8j6w-3kr7-s9xk", "PKSA-6j95-1jtb-x6wc", "PKSA-cbx2-m9db-bmzd"]
+        },
+        "policy": {
+            "cooldown": {
+                "period": "3 days",
+                "ignore": {
+                    "city-of-helsinki/*": "Released by the City of Helsinki.",
+                    "drupal/hdbt*": "Released by the City of Helsinki.",
+                    "drupal/helfi_*": "Released by the City of Helsinki."
+                }
+            }
         }
     },
     "extra": {
