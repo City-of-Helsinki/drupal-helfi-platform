@@ -28,6 +28,12 @@ jobs:
         run: entrypoint &
 
       - name: Build project
+        env:
+          # The template has no composer.lock, so composer install resolves the
+          # latest versions. Don't block releases that are still in the cooldown
+          # period, so that security fixes can be installed right away. Packages
+          # with security advisories are still blocked.
+          COMPOSER_POLICY_COOLDOWN_BLOCK: 0
         run: |
           # We use mglaman/composer-drupal-lenient to patch modules that are not
           # compatible with the latest core version.
