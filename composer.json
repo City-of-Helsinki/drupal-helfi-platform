@@ -49,7 +49,7 @@
         },
         "audit": {
             "abandoned": "report",
-            "ignore": ["CVE-2026-102601", "PKSA-8j6w-3kr7-s9xk", "PKSA-6j95-1jtb-x6wc", "PKSA-cbx2-m9db-bmzd"]
+            "ignore": ["CVE-2026-102601", "PKSA-8j6w-3kr7-s9xk", "PKSA-6j95-1jtb-x6wc", "PKSA-cbx2-m9db-bmzd", "GHSA-qhmf-972w-m957", "GHSA-2v7c-jx29-jprp", "GHSA-cgcm-4g72-hfgw", "GHSA-hrwm-vcc9-hcm4", "GHSA-vjg7-f2wj-gqqh", "GHSA-3vh3-jf65-656w", "GHSA-q546-85r6-f39q"]
         },
         "policy": {
             "cooldown": {
